@@ -1,0 +1,10 @@
+unrelated (exit 1)
+Status: findings
+HOST_TCP (db) [confirmed] TCP 0.0.0.0:5432 overlaps a different container publication.
+  Next: docker ps
+expected (exit 0)
+Status: ok
+unknown (exit 1)
+Status: findings
+HOST_TCP (db) [possible] TCP 0.0.0.0:5432 has a listener. Ownership is unverified.
+  Next: docker ps

@@ -1,0 +1,42 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "object",
+	"additionalProperties": false,
+	"required": [
+		"schemaVersion",
+		"status",
+		"findings",
+		"skippedChecks",
+		"errors"
+	],
+	"properties": {
+		"schemaVersion": { "const": 1 },
+		"status": { "enum": ["ok", "findings", "error"] },
+		"errors": { "$ref": "#/definitions/strings" },
+		"skippedChecks": { "$ref": "#/definitions/strings" },
+		"findings": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": ["service", "code", "confidence", "summary", "nextStep"],
+				"properties": {
+					"service": { "type": ["string", "null"] },
+					"code": {
+						"enum": ["ENV_BLANK", "ENV_REQUIRED", "HOST_TCP", "DB_CONNECTION"]
+					},
+					"confidence": { "enum": ["confirmed", "possible", "historical"] },
+					"summary": { "type": "string" },
+					"nextStep": {
+						"type": "array",
+						"minItems": 2,
+						"items": { "type": "string" }
+					}
+				}
+			}
+		}
+	},
+	"definitions": {
+		"strings": { "type": "array", "items": { "type": "string" } }
+	}
+}
