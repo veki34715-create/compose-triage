@@ -1,0 +1,17 @@
+{
+	"config": {
+		"name": "shop",
+		"services": {
+			"db": {
+				"image": "postgres:16",
+				"ports": [{ "target": 5432, "published": "5432", "protocol": "tcp" }]
+			}
+		}
+	},
+	"listeners": ["0.0.0.0:5432"],
+	"cases": {
+		"unrelated": [["running", "0.0.0.0:5432->5432/tcp", "another", "postgres"]],
+		"expected": [["running", "0.0.0.0:5432->5432/tcp", "shop", "db"]],
+		"unknown": []
+	}
+}
